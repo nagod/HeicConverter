@@ -1,0 +1,40 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HeicConverter.ViewModels"
+    x:Class="HeicConverter.Views.MainWindow"
+    x:DataType="vm:MainViewModel"
+    Width="900"
+    Height="650"
+    MinWidth="650"
+    MinHeight="450"
+    Title="HEIC Converter">
+
+    <Grid RowDefinitions="Auto,*" Margin="24">
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              Margin="0,0,0,16">
+
+            <TextBlock
+                Text="HEIC Converter"
+                FontSize="22"
+                FontWeight="SemiBold"
+                VerticalAlignment="Center" />
+
+            <Button
+                Grid.Column="1"
+                Content="Konvertierung starten"
+                Command="{Binding StartConversionCommand}"
+                IsVisible="{Binding IsImportView}"
+                IsEnabled="{Binding HasFiles}" />
+
+
+        </Grid>
+
+        <ContentControl
+            Grid.Row="1"
+            Content="{Binding CurrentView}" />
+
+    </Grid>
+</Window>

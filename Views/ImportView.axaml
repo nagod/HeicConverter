@@ -1,0 +1,215 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:HeicConverter.ViewModels"
+             xmlns:icons="using:FluentIcons.Avalonia"
+             xmlns:local="using:HeicConverter.Behaviors"
+             xmlns:interaction="using:Avalonia.Xaml.Interactivity"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="600"
+             x:Class="HeicConverter.Views.ImportView"
+             x:DataType="vm:ImportViewModel">
+
+    <Border Padding="24"
+            CornerRadius="16"
+            BorderThickness="1"
+            BorderBrush="#80808040">
+
+        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto"
+              ColumnDefinitions="*,*"
+              RowSpacing="18">
+
+            <!-- HEADER -->
+            <StackPanel Grid.Row="0"
+                        Grid.ColumnSpan="2"
+                        Spacing="5">
+
+                <TextBlock Text="HEIC Converter"
+                           FontSize="26"
+                           FontWeight="Bold" />
+
+                <TextBlock Text="Importiere deine Bilder und konvertiere sie in dein gewünschtes Format."
+                           FontSize="13"
+                           Opacity="0.65" />
+            </StackPanel>
+
+            <!-- DRAG & DROP -->
+            <Border Grid.Row="1"
+                    Grid.ColumnSpan="2" Grid.Column="0"
+                    Margin="0,5,0,0"
+                    Padding="30"
+                    CornerRadius="12"
+                    BorderThickness="2"
+                    BorderBrush="#6699CC"
+                    Background="#6699CC12"
+                    DragDrop.AllowDrop="True">
+
+                <interaction:Interaction.Behaviors>
+                    <local:DragAndDropBehavior
+                        DropCommand="{Binding AddFilesCommand}" />
+                </interaction:Interaction.Behaviors>
+
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="12">
+
+                    <icons:FluentIcon Icon="ImageAdd"
+                                      IconVariant="Regular"
+                                      IconSize="Size48" />
+
+                    <TextBlock Text="Bilder hier ablegen"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center" />
+
+                    <TextBlock Text="oder Dateien per Drag &amp; Drop hinzufügen"
+                               FontSize="12"
+                               HorizontalAlignment="Center"
+                               Opacity="0.7" />
+
+                    <TextBlock Text="Unterstützte Formate: HEIC und HEIF"
+                               FontSize="11"
+                               HorizontalAlignment="Center"
+                               Opacity="0.5" />
+                </StackPanel>
+            </Border>
+
+            <!-- FILELIST HEADER -->
+            <Grid Grid.Row="2"
+                  Grid.ColumnSpan="2" Grid.Column="0"
+                  ColumnDefinitions="*,Auto"
+                  Margin="0,5,0,0">
+
+                <TextBlock Grid.Column="0"
+                           Text="Importierte Dateien"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+
+                <Border Grid.Column="1"
+                        Padding="10,4"
+                        CornerRadius="12"
+                        Background="#6699CC20">
+
+                    <TextBlock Text="{Binding ImageFilesCount, StringFormat='{}{0} Bilder'}"
+                               FontSize="11"
+                               FontWeight="SemiBold" />
+                </Border>
+            </Grid>
+
+            <!-- EMPTY STATE -->
+            <StackPanel Grid.Row="3"
+                        Grid.ColumnSpan="2" Grid.Column="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="10"
+                        IsVisible="{Binding HasNoFiles}">
+
+                <icons:FluentIcon Icon="Image"
+                                  IconVariant="Regular"
+                                  IconSize="Size32"
+                                  HorizontalAlignment="Center"
+                                  Opacity="0.4" />
+
+                <TextBlock Text="Noch keine Dateien ausgewählt"
+                           FontSize="14"
+                           FontWeight="Medium"
+                           HorizontalAlignment="Center"
+                           Opacity="0.7" />
+
+                <TextBlock Text="Ziehe deine HEIC- oder HEIF-Bilder in den Bereich oben."
+                           FontSize="11"
+                           HorizontalAlignment="Center"
+                           Opacity="0.5" />
+            </StackPanel>
+
+            <ListBox Grid.Row="3"
+                     Grid.Column="0"
+                     Grid.ColumnSpan="2"
+                     ItemsSource="{Binding ImageFiles}"
+                     SelectionMode="Multiple,Toggle"
+                     IsVisible="{Binding HasFiles}"
+                     HorizontalAlignment="Stretch">
+
+                <interaction:Interaction.Behaviors>
+                    <local:ListBoxSelectionBehavior
+                        SelectedItems="{Binding SelectedImageFiles}" />
+                </interaction:Interaction.Behaviors>
+
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="Background" Value="Transparent" />
+                    </Style>
+
+                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Transparent" />
+                    </Style>
+
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Background" Value="Transparent" />
+                    </Style>
+
+                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Transparent" />
+                    </Style>
+                </ListBox.Styles>
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10"
+                                Margin="2"
+                                CornerRadius="8"
+                                Background="#80808010"
+                                HorizontalAlignment="Stretch">
+
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="12"
+                                  HorizontalAlignment="Stretch">
+
+
+                                <icons:FluentIcon Grid.Column="0"
+                                                  Icon="Image"
+                                                  IconSize="Size24"
+                                                  VerticalAlignment="Center" />
+
+                                <StackPanel Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Spacing="3">
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="13"
+                                               FontWeight="Medium" />
+
+                                    <TextBlock Text="{Binding ImageFilePath}"
+                                               FontSize="10"
+                                               Opacity="0.5"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+
+                                <CheckBox Grid.Column="2"
+                                          IsHitTestVisible="False"
+                                          IsChecked="{Binding $parent[ListBoxItem].IsSelected}"
+                                          VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- ACTION -->
+            <Grid Grid.Row="4"
+                  Grid.ColumnSpan="2" Grid.Column="0"
+                  ColumnDefinitions="*,Auto"
+                  Margin="0,5,0,0">
+
+                <Button Grid.Column="0"
+                        Content="Ausgewählte löschen"
+                        Command="{Binding RemoveSelectedFilesCommand}"
+                        IsEnabled="{Binding HasSelectedFiles}" />
+            </Grid>
+
+        </Grid>
+    </Border>
+</UserControl>

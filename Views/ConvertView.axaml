@@ -1,0 +1,88 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HeicConverter.ViewModels"
+    x:Class="HeicConverter.Views.ConvertView"
+    x:DataType="vm:ConvertViewModel">
+
+    <Border
+        Padding="24"
+        CornerRadius="16"
+        BorderBrush="#80808040"
+        BorderThickness="1">
+
+        <StackPanel
+            Spacing="24"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Stretch"
+            MaxWidth="520">
+
+            <StackPanel Spacing="8">
+                <TextBlock
+                    Text="Bilder werden konvertiert"
+                    FontSize="24"
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Center" />
+
+                <TextBlock
+                    Text="{Binding StatusMessage}"
+                    Opacity="0.7"
+                    HorizontalAlignment="Center"
+                    TextWrapping="Wrap"
+                    TextAlignment="Center" />
+            </StackPanel>
+
+            <ProgressBar
+                Minimum="0"
+                Maximum="100"
+                Value="{Binding Progress}"
+                Height="12" />
+
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="12">
+
+                <TextBlock
+                    Grid.Column="0"
+                    Text="{Binding CurrentFile}"
+                    TextTrimming="CharacterEllipsis"
+                    VerticalAlignment="Center"
+                    Opacity="0.7" />
+
+                <TextBlock
+                    Grid.Column="1"
+                    Text="{Binding Progress, StringFormat={}{0:0}%}"
+                    FontWeight="SemiBold"
+                    VerticalAlignment="Center" />
+            </Grid>
+
+            <StackPanel
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                Spacing="5">
+
+                <TextBlock Text="{Binding CompletedFiles}" />
+                <TextBlock Text="/" />
+                <TextBlock Text="{Binding TotalFiles}" />
+
+                <TextBlock
+                    Text="Dateien verarbeitet"
+                    Opacity="0.7" />
+            </StackPanel>
+
+            <Button
+                Content="Abbrechen"
+                Command="{Binding CancelCommand}"
+                IsVisible="{Binding IsConverting}"
+                HorizontalAlignment="Center"
+                MinWidth="140" />
+
+            <Button
+                Content="Zurück zur Übersicht"
+                Command="{Binding BackToImportCommand}"
+                IsVisible="{Binding IsFinished}"
+                HorizontalAlignment="Center"
+                MinWidth="180" />
+
+        </StackPanel>
+    </Border>
+</UserControl>
