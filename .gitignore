@@ -1,0 +1,50 @@
+# Build-Ausgaben
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+publish/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Logs
+*.log
+
+# Temporäre Dateien
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Test-Ergebnisse
+[Tt]est[Rr]esult*/
+*.trx
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Publish-Artefakte
+*.publish.xml
+
+.DS_Store
